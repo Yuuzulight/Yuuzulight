@@ -29,13 +29,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Euphonia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-euphonia-night.svg" /><img src="assets/item-euphonia-day.svg" width="48.5%" alt="Euphonia — Voice-feminisation training with acoustic feedback" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Rozetta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-rozetta-night.svg" /><img src="assets/item-rozetta-day.svg" width="48.5%" alt="Rozetta — MCP server for YouTube transcripts and video stats" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Euphonia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-euphonia-night.svg" /><img src="assets/optional-quest-euphonia-day.svg" width="48.5%" alt="Euphonia — Voice-feminisation training with pitch and resonance tracking across recordings." /></picture></a>
+  <a href="https://github.com/Yuuzulight/Rozetta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-rozetta-night.svg" /><img src="assets/optional-quest-rozetta-day.svg" width="48.5%" alt="Rozetta — Gives AI clients access to YouTube transcripts and public video statistics." /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Hecate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-hecate-night.svg" /><img src="assets/item-hecate-day.svg" width="48.5%" alt="Hecate — Repository intelligence across ecosystems" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Veracia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-veracia-night.svg" /><img src="assets/item-veracia-day.svg" width="48.5%" alt="Veracia — Evaluation harness for trustworthy ML output" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Hecate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-hecate-night.svg" /><img src="assets/optional-quest-hecate-day.svg" width="48.5%" alt="Hecate — Tracks software projects and package trends across GitHub, GitLab, npm and PyPI." /></picture></a>
+  <a href="https://github.com/Yuuzulight/Veracia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-veracia-night.svg" /><img src="assets/optional-quest-veracia-day.svg" width="48.5%" alt="Veracia — Evaluates retrieval-augmented generation, text classification and multilingual model routing." /></picture></a>
 </p>
 
 <p align="center">

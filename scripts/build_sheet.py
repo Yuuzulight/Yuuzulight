@@ -25,34 +25,35 @@ PROJECTS = [
     dict(name="Mana", commits=1489, type="Companion", stack="C# · JS · llama.cpp · Live2D",
          lines=["Windows AI companion with a Live2D avatar. Speech-to-text,", "LLM, TTS and screen awareness all run on your own PC."]),
     dict(name="Hecate", commits=176, type="Scrying instrument", stack="Python · dbt · AWS", map=2,
-         lines=["Repository intelligence", "across ecosystems"]),
+         lines=["Tracks software projects and", "package trends across GitHub,", "GitLab, npm and PyPI."]),
     dict(name="Folio", commits=2563, type="Forged tool", stack="C# · SkiaSharp", map=5,
          lines=["Renders Mana’s", "interactive HTML", "artifacts"]),
     dict(name="Arcana", commits=124, type="Forged tool", stack="C# · Folio",
          lines=["Browser runtime", "for apps and agents", "powered by Folio"]),
     dict(name="Sylphira", commits=53, type="Forged tool", stack="Rust",
          lines=["Avatar engine for", "Mana and other apps", "in development"]),
-    dict(name="Euphonia", commits=131, type="Forged tool", stack="Desktop · Web",
-         lines=["Voice-feminisation training", "with acoustic feedback"]),
+    dict(name="Euphonia", commits=131, type="Forged tool", stack="Windows · Web",
+         lines=["Voice-feminisation training", "with pitch and resonance", "tracking across recordings."]),
     dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin", map=4,
          lines=["Obsidian vault", "as AI memory"]),
     dict(name="Argos", commits=38, type="Forged tool", stack="C++ · Direct2D", map=3,
          lines=["Win32 / Direct2D widget", "engine, zero deps"]),
     dict(name="Veritarach", commits=32, type="Scrying instrument", stack="Python · PyTorch", map=1,
          lines=["DeBERTa AI-text", "detector, served live"]),
-    dict(name="Rozetta", commits=15, type="Companion", stack="Python",
-         lines=["MCP server for YouTube", "transcripts and video stats"]),
+    dict(name="Rozetta", commits=15, type="Companion", stack="Python · MCP",
+         lines=["Gives AI clients access to", "YouTube transcripts and", "public video statistics."]),
     dict(name="Veracia", commits=12, type="Scrying instrument", stack="Python",
-         lines=["Evaluation harness for", "trustworthy ML output"]),
+         lines=["Evaluates retrieval-augmented", "generation, text classification", "and multilingual model routing."]),
     dict(name="Wisp", commits=6, type="Companion", stack="Python",
          lines=["Cited answers on top of SearXNG"]),
     dict(name="db-artisan", commits=6, type="Forged tool", stack="Agent skills",
          lines=["Agent skills for schemas and data pipelines"]),
 ]
+OPTIONAL_QUESTS = ("Euphonia", "Rozetta", "Hecate", "Veracia")
 QUEST_SECTIONS = [
     ("main-quest", "Main Quest", ("Mana",), 1, "100%"),
     ("side-quests", "Side Quests", ("Folio", "Arcana", "Sylphira"), 3, "32%"),
-    ("optional-quests", "Optional Quests", ("Euphonia", "Rozetta", "Hecate", "Veracia"), 2, "48.5%"),
+    ("optional-quests", "Optional Quests", OPTIONAL_QUESTS, 2, "48.5%"),
 ]
 PROJECTS_BY_NAME = {p["name"]: p for p in PROJECTS}
 QUEST_CARD_COLUMNS = {name: columns for _, _, names, columns, _ in QUEST_SECTIONS for name in names}
@@ -582,11 +583,16 @@ def picture(name, alt, width):
             f'<img src="assets/{name}-day.svg" width="{width}" alt="{escape(alt)}" /></picture>')
 
 
+def item_asset(name):
+    prefix = "optional-quest" if name in OPTIONAL_QUESTS else "item"
+    return f"{prefix}-{name.lower()}"
+
+
 def readme_block():
     """The generated part of README.md, between the items markers."""
     def card(p, width):
         alt = p["name"] + " — " + " ".join(p["lines"])
-        return f'  <a href="{GH}{p["name"]}">{picture("item-" + p["name"].lower(), alt, width)}</a>'
+        return f'  <a href="{GH}{p["name"]}">{picture(item_asset(p["name"]), alt, width)}</a>'
 
     def rows(items, per_row, width):
         out = []
@@ -633,7 +639,7 @@ if __name__ == "__main__":
         files = {"character-sheet": sheet(theme), "equipment": equipment_panel(theme)}
         files.update({f"header-{slug}": header(title, theme) for slug, title in HEADERS.items()})
         for p in PROJECTS:
-            r, slug = rarity(p), "item-" + p["name"].lower()
+            r, slug = rarity(p), item_asset(p["name"])
             columns = QUEST_CARD_COLUMNS.get(p["name"])
             if p["name"] == "Mana":
                 files[slug] = legendary_banner(p, theme)
