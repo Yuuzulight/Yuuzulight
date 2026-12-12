@@ -7,42 +7,35 @@
 
 <!-- items:start -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-crafted-items-night.svg" /><img src="assets/header-crafted-items-day.svg" width="100%" alt="Crafted items" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-main-quest-night.svg" /><img src="assets/header-main-quest-day.svg" width="100%" alt="Main Quest" /></picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Mana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-mana-night.svg" /><img src="assets/item-mana-day.svg" width="100%" alt="Mana: Legendary companion, being crafted, the main quest" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Mana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-mana-night.svg" /><img src="assets/item-mana-day.svg" width="100%" alt="Mana — Windows AI companion with a Live2D avatar. Speech-to-text, LLM, TTS and screen awareness all run on your own PC." /></picture></a>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-mana-toolkit-night.svg" /><img src="assets/header-mana-toolkit-day.svg" width="100%" alt="Mana’s toolkit" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-side-quests-night.svg" /><img src="assets/header-side-quests-day.svg" width="100%" alt="Side Quests" /></picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-folio-night.svg" /><img src="assets/item-folio-day.svg" width="48.5%" alt="Folio — Renders Mana’s interactive HTML artifacts" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Arcana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-arcana-night.svg" /><img src="assets/item-arcana-day.svg" width="48.5%" alt="Arcana — Browser runtime built for Mana and other agents" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-folio-night.svg" /><img src="assets/item-folio-day.svg" width="32%" alt="Folio — Renders Mana’s interactive HTML artifacts" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Arcana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-arcana-night.svg" /><img src="assets/item-arcana-day.svg" width="32%" alt="Arcana — Browser runtime for apps and agents powered by Folio" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Sylphira"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-sylphira-night.svg" /><img src="assets/item-sylphira-day.svg" width="32%" alt="Sylphira — Avatar engine for Mana and other apps in development" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Sylphira"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-sylphira-night.svg" /><img src="assets/item-sylphira-day.svg" width="48.5%" alt="Sylphira — Avatar engine designed for Mana with PNGTuber support" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Aether"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-aether-night.svg" /><img src="assets/item-aether-day.svg" width="48.5%" alt="Aether — Local LLM inference engine with an optional Mana adapter" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-optional-quests-night.svg" /><img src="assets/header-optional-quests-day.svg" width="100%" alt="Optional Quests" /></picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Hecate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-hecate-night.svg" /><img src="assets/item-hecate-day.svg" width="32%" alt="Hecate: Rare scrying instrument" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Hephastion"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-hephastion-night.svg" /><img src="assets/item-hephastion-day.svg" width="32%" alt="Hephastion: Rare companion" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Euphonia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-euphonia-night.svg" /><img src="assets/item-euphonia-day.svg" width="48.5%" alt="Euphonia — Voice-feminisation training with acoustic feedback" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Rozetta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-rozetta-night.svg" /><img src="assets/item-rozetta-day.svg" width="48.5%" alt="Rozetta — MCP server for YouTube transcripts and video stats" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Argos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-argos-night.svg" /><img src="assets/item-argos-day.svg" width="48.5%" alt="Argos: Uncommon forged tool" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Veritarach"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-veritarach-night.svg" /><img src="assets/item-veritarach-day.svg" width="48.5%" alt="Veritarach: Uncommon scrying instrument" /></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Yuuzulight/Rozetta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-rozetta-night.svg" /><img src="assets/item-rozetta-day.svg" width="23.5%" alt="Rozetta: Common companion" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Veracia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-veracia-night.svg" /><img src="assets/item-veracia-day.svg" width="23.5%" alt="Veracia: Common scrying instrument" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Wisp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-wisp-night.svg" /><img src="assets/item-wisp-day.svg" width="23.5%" alt="Wisp: Common companion" /></picture></a>
-  <a href="https://github.com/Yuuzulight/db-artisan"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-db-artisan-night.svg" /><img src="assets/item-db-artisan-day.svg" width="23.5%" alt="db-artisan: Common forged tool" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Hecate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-hecate-night.svg" /><img src="assets/item-hecate-day.svg" width="48.5%" alt="Hecate — Repository intelligence across ecosystems" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Veracia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-veracia-night.svg" /><img src="assets/item-veracia-day.svg" width="48.5%" alt="Veracia — Evaluation harness for trustworthy ML output" /></picture></a>
 </p>
 
 <p align="center">

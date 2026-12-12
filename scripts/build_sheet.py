@@ -24,16 +24,16 @@ GH = "https://github.com/Yuuzulight/"
 PROJECTS = [
     dict(name="Mana", commits=1489, type="Companion", stack="C# · JS · llama.cpp · Live2D",
          lines=["Windows AI companion with a Live2D avatar. Speech-to-text,", "LLM, TTS and screen awareness all run on your own PC."]),
-    dict(name="Hecate", commits=176, type="Scrying instrument", stack="Python · dbt · Kubernetes", map=2,
-         lines=["Repo intelligence", "across ecosystems"]),
-    dict(name="Folio", commits=2563, type="Forged tool", stack="C# · SkiaSharp", map=5, mana_tool=True,
-         lines=["Renders Mana’s interactive", "HTML artifacts"]),
-    dict(name="Arcana", commits=124, type="Forged tool", stack="C# · .NET", mana_tool=True,
-         lines=["Browser runtime built for Mana", "and other agents"]),
-    dict(name="Sylphira", commits=53, type="Forged tool", stack="Rust", mana_tool=True,
-         lines=["Avatar engine designed for Mana", "with PNGTuber support"]),
-    dict(name="Aether", commits=14, type="Forged tool", stack="C++ · CUDA", mana_tool=True,
-         lines=["Local LLM inference engine", "with an optional Mana adapter"]),
+    dict(name="Hecate", commits=176, type="Scrying instrument", stack="Python · dbt · AWS", map=2,
+         lines=["Repository intelligence", "across ecosystems"]),
+    dict(name="Folio", commits=2563, type="Forged tool", stack="C# · SkiaSharp", map=5,
+         lines=["Renders Mana’s", "interactive HTML", "artifacts"]),
+    dict(name="Arcana", commits=124, type="Forged tool", stack="C# · Folio",
+         lines=["Browser runtime", "for apps and agents", "powered by Folio"]),
+    dict(name="Sylphira", commits=53, type="Forged tool", stack="Rust",
+         lines=["Avatar engine for", "Mana and other apps", "in development"]),
+    dict(name="Euphonia", commits=131, type="Forged tool", stack="Desktop · Web",
+         lines=["Voice-feminisation training", "with acoustic feedback"]),
     dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin", map=4,
          lines=["Obsidian vault", "as AI memory"]),
     dict(name="Argos", commits=38, type="Forged tool", stack="C++ · Direct2D", map=3,
@@ -41,14 +41,21 @@ PROJECTS = [
     dict(name="Veritarach", commits=32, type="Scrying instrument", stack="Python · PyTorch", map=1,
          lines=["DeBERTa AI-text", "detector, served live"]),
     dict(name="Rozetta", commits=15, type="Companion", stack="Python",
-         lines=["MCP server for YouTube transcripts and stats"]),
+         lines=["MCP server for YouTube", "transcripts and video stats"]),
     dict(name="Veracia", commits=12, type="Scrying instrument", stack="Python",
-         lines=["Evaluation harness for trustworthy ML output"]),
+         lines=["Evaluation harness for", "trustworthy ML output"]),
     dict(name="Wisp", commits=6, type="Companion", stack="Python",
          lines=["Cited answers on top of SearXNG"]),
     dict(name="db-artisan", commits=6, type="Forged tool", stack="Agent skills",
          lines=["Agent skills for schemas and data pipelines"]),
 ]
+QUEST_SECTIONS = [
+    ("main-quest", "Main Quest", ("Mana",), 1, "100%"),
+    ("side-quests", "Side Quests", ("Folio", "Arcana", "Sylphira"), 3, "32%"),
+    ("optional-quests", "Optional Quests", ("Euphonia", "Rozetta", "Hecate", "Veracia"), 2, "48.5%"),
+]
+PROJECTS_BY_NAME = {p["name"]: p for p in PROJECTS}
+QUEST_CARD_COLUMNS = {name: columns for _, _, names, columns, _ in QUEST_SECTIONS for name in names}
 RARITIES = [(500, "LEGENDARY"), (200, "VERY RARE"), (50, "RARE"), (25, "UNCOMMON"), (0, "COMMON")]
 PIPS = {"COMMON": 1, "UNCOMMON": 1, "RARE": 2, "VERY RARE": 3, "LEGENDARY": 4}
 
@@ -110,7 +117,7 @@ FEATURES = [
 ]
 IDEAL = ["A personal AI of my own, running on my own PC."]
 FLAW = ["Starts a new quest before", "finishing the last one."]
-HEADERS = {"crafted-items": "CRAFTED ITEMS", "mana-toolkit": "MANA’S TOOLKIT",
+HEADERS = {**{slug: title.upper() for slug, title, _, _, _ in QUEST_SECTIONS},
            "quest-board": "QUEST BOARD", "equipment": "EQUIPMENT"}
 QUESTS = [  # (title lines, objective lines, reward lines, link)
     (["Summon a", "companion"], ["Set up Mana", "on your PC."], ["A companion that", "talks back."],
@@ -577,17 +584,8 @@ def picture(name, alt, width):
 
 def readme_block():
     """The generated part of README.md, between the items markers."""
-    mana = next(p for p in PROJECTS if p["name"] == "Mana")
-    mana_tools = [p for p in PROJECTS if p.get("mana_tool")]
-    other_items = [p for p in PROJECTS if p is not mana and not p.get("mana_tool")]
-    tiers = {r: [p for p in other_items if rarity(p) == r] for _, r in RARITIES}
-
     def card(p, width):
-        alt = f'{p["name"]}: {rarity(p).title()} {p["type"].lower()}'
-        if p is mana:
-            alt += ", being crafted, the main quest"
-        elif p.get("mana_tool"):
-            alt = p["name"] + " — " + " ".join(p["lines"])
+        alt = p["name"] + " — " + " ".join(p["lines"])
         return f'  <a href="{GH}{p["name"]}">{picture("item-" + p["name"].lower(), alt, width)}</a>'
 
     def rows(items, per_row, width):
@@ -596,13 +594,10 @@ def readme_block():
             out += ['<p align="center">'] + [card(p, width) for p in items[i:i + per_row]] + ["</p>", ""]
         return out
 
-    out = ['<p align="center">', "  " + picture("header-crafted-items", "Crafted items", "100%"), "</p>", ""]
-    out += rows([mana], 1, "100%")
-    out += ['<p align="center">', "  " + picture("header-mana-toolkit", "Mana’s toolkit", "100%"), "</p>", ""]
-    out += rows(mana_tools, 2, "48.5%")
-    out += rows(tiers["LEGENDARY"] + tiers["VERY RARE"] + tiers["RARE"], 3, "32%")
-    out += rows(tiers["UNCOMMON"], 2, "48.5%")
-    out += rows(tiers["COMMON"], 4, "23.5%")
+    out = []
+    for slug, title, names, columns, width in QUEST_SECTIONS:
+        out += ['<p align="center">', "  " + picture(f"header-{slug}", title, "100%"), "</p>", ""]
+        out += rows([PROJECTS_BY_NAME[name] for name in names], columns, width)
     out += ['<p align="center">', "  " + picture("header-quest-board", "Quest board", "100%"), "</p>", "", '<p align="center">']
     out += [f'  <a href="{q[3]}">{picture(f"quest-{i + 1}", "Quest: " + " ".join(q[0]), "32%")}</a>' for i, q in enumerate(QUESTS)]
     out += ["</p>", "", '<p align="center">', "  " + picture("header-equipment", "Equipment", "100%"), "</p>", "",
@@ -639,10 +634,11 @@ if __name__ == "__main__":
         files.update({f"header-{slug}": header(title, theme) for slug, title in HEADERS.items()})
         for p in PROJECTS:
             r, slug = rarity(p), "item-" + p["name"].lower()
+            columns = QUEST_CARD_COLUMNS.get(p["name"])
             if p["name"] == "Mana":
                 files[slug] = legendary_banner(p, theme)
-            elif p.get("mana_tool"):
-                files[slug] = item_card(p, theme, wide=True)
+            elif columns:
+                files[slug] = item_card(p, theme, wide=columns == 2)
             elif r == "COMMON":
                 files[slug] = common_chip(p, theme)
             else:
