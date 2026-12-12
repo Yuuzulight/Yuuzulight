@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/character-sheet-night.svg" />
-    <img src="assets/character-sheet-day.svg" width="100%" alt="Character sheet for Yuuzulight, a level 10 Artificer (Cartographer), Neutral Good, who tinkers with local-first AI, native Windows tools and data and ML. The main quest is Mana." />
+    <img src="assets/character-sheet-day.svg" width="100%" alt="Character sheet for Yuuzulight, an Artificer (Cartographer), Neutral Good, who tinkers with local-first AI, native Windows tools and data and ML. The main quest is Mana." />
   </picture>
 </p>
 
@@ -15,7 +15,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-folio-night.svg" /><img src="assets/item-folio-day.svg" width="100%" alt="Folio: Legendary forged tool, being crafted, the main quest" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-mana-toolkit-night.svg" /><img src="assets/header-mana-toolkit-day.svg" width="100%" alt="Mana’s toolkit" /></picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Yuuzulight/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-folio-night.svg" /><img src="assets/item-folio-day.svg" width="48.5%" alt="Folio — Renders Mana’s interactive HTML artifacts" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Arcana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-arcana-night.svg" /><img src="assets/item-arcana-day.svg" width="48.5%" alt="Arcana — Browser runtime built for Mana and other agents" /></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Yuuzulight/Sylphira"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-sylphira-night.svg" /><img src="assets/item-sylphira-day.svg" width="48.5%" alt="Sylphira — Avatar engine designed for Mana with PNGTuber support" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Aether"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-aether-night.svg" /><img src="assets/item-aether-day.svg" width="48.5%" alt="Aether — Local LLM inference engine with an optional Mana adapter" /></picture></a>
 </p>
 
 <p align="center">

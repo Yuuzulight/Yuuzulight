@@ -26,8 +26,14 @@ PROJECTS = [
          lines=["Windows AI companion with a Live2D avatar. Speech-to-text,", "LLM, TTS and screen awareness all run on your own PC."]),
     dict(name="Hecate", commits=176, type="Scrying instrument", stack="Python · dbt · Kubernetes", map=2,
          lines=["Repo intelligence", "across ecosystems"]),
-    dict(name="Folio", commits=87, type="Forged tool", stack="C# · SkiaSharp", map=5,
-         lines=["HTML/CSS engine", "for .NET"]),
+    dict(name="Folio", commits=2563, type="Forged tool", stack="C# · SkiaSharp", map=5, mana_tool=True,
+         lines=["Renders Mana’s interactive", "HTML artifacts"]),
+    dict(name="Arcana", commits=124, type="Forged tool", stack="C# · .NET", mana_tool=True,
+         lines=["Browser runtime built for Mana", "and other agents"]),
+    dict(name="Sylphira", commits=53, type="Forged tool", stack="Rust", mana_tool=True,
+         lines=["Avatar engine designed for Mana", "with PNGTuber support"]),
+    dict(name="Aether", commits=14, type="Forged tool", stack="C++ · CUDA", mana_tool=True,
+         lines=["Local LLM inference engine", "with an optional Mana adapter"]),
     dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin", map=4,
          lines=["Obsidian vault", "as AI memory"]),
     dict(name="Argos", commits=38, type="Forged tool", stack="C++ · Direct2D", map=3,
@@ -104,7 +110,8 @@ FEATURES = [
 ]
 IDEAL = ["A personal AI of my own, running on my own PC."]
 FLAW = ["Starts a new quest before", "finishing the last one."]
-HEADERS = {"crafted-items": "CRAFTED ITEMS", "quest-board": "QUEST BOARD", "equipment": "EQUIPMENT"}
+HEADERS = {"crafted-items": "CRAFTED ITEMS", "mana-toolkit": "MANA’S TOOLKIT",
+           "quest-board": "QUEST BOARD", "equipment": "EQUIPMENT"}
 QUESTS = [  # (title lines, objective lines, reward lines, link)
     (["Summon a", "companion"], ["Set up Mana", "on your PC."], ["A companion that", "talks back."],
      GH + "Mana/blob/main/docs/quick_start_windows.md"),
@@ -570,12 +577,17 @@ def picture(name, alt, width):
 
 def readme_block():
     """The generated part of README.md, between the items markers."""
-    tiers = {r: [p for p in PROJECTS if rarity(p) == r] for _, r in RARITIES}
+    mana = next(p for p in PROJECTS if p["name"] == "Mana")
+    mana_tools = [p for p in PROJECTS if p.get("mana_tool")]
+    other_items = [p for p in PROJECTS if p is not mana and not p.get("mana_tool")]
+    tiers = {r: [p for p in other_items if rarity(p) == r] for _, r in RARITIES}
 
     def card(p, width):
         alt = f'{p["name"]}: {rarity(p).title()} {p["type"].lower()}'
-        if rarity(p) == "LEGENDARY":
+        if p is mana:
             alt += ", being crafted, the main quest"
+        elif p.get("mana_tool"):
+            alt = p["name"] + " — " + " ".join(p["lines"])
         return f'  <a href="{GH}{p["name"]}">{picture("item-" + p["name"].lower(), alt, width)}</a>'
 
     def rows(items, per_row, width):
@@ -585,8 +597,10 @@ def readme_block():
         return out
 
     out = ['<p align="center">', "  " + picture("header-crafted-items", "Crafted items", "100%"), "</p>", ""]
-    out += rows(tiers["LEGENDARY"], 1, "100%")
-    out += rows(tiers["VERY RARE"] + tiers["RARE"], 3, "32%")
+    out += rows([mana], 1, "100%")
+    out += ['<p align="center">', "  " + picture("header-mana-toolkit", "Mana’s toolkit", "100%"), "</p>", ""]
+    out += rows(mana_tools, 2, "48.5%")
+    out += rows(tiers["LEGENDARY"] + tiers["VERY RARE"] + tiers["RARE"], 3, "32%")
     out += rows(tiers["UNCOMMON"], 2, "48.5%")
     out += rows(tiers["COMMON"], 4, "23.5%")
     out += ['<p align="center">', "  " + picture("header-quest-board", "Quest board", "100%"), "</p>", "", '<p align="center">']
@@ -607,7 +621,7 @@ def write_readme():
 
 def check():
     assert [mod(s) for s in (8, 9, 10, 11, 17)] == [-1, -1, 0, 0, 3]
-    assert (PROF, SPELL_DC, SPELL_ATTACK) == (4, 15, 7)
+    assert (PROF, SPELL_DC, SPELL_ATTACK) == (5, 16, 8)
     assert HP == 8 + MODS["CON"] + (LEVEL - 1) * (5 + MODS["CON"])
     assert THEMES["day"].keys() == THEMES["night"].keys(), "themes must define the same colours"
     assert [rarity(dict(commits=n)) for n in (1489, 200, 199, 50, 49, 25, 6)] == \
@@ -615,7 +629,6 @@ def check():
     assert ROAD == ["Veritarach", "Hecate", "Argos", "Hephastion", "Folio"]
     assert LEVEL == len(PROJECTS) and FIELDS[0][0] == f"Artificer {LEVEL}"
     assert rarity(dict(commits=6, rarity="RARE")) == "RARE"
-    assert sum(rarity(p) == "LEGENDARY" for p in PROJECTS) == 1, "exactly one legendary item (the main quest)"
 
 
 if __name__ == "__main__":
@@ -626,8 +639,14 @@ if __name__ == "__main__":
         files.update({f"header-{slug}": header(title, theme) for slug, title in HEADERS.items()})
         for p in PROJECTS:
             r, slug = rarity(p), "item-" + p["name"].lower()
-            files[slug] = (legendary_banner(p, theme) if r == "LEGENDARY" else common_chip(p, theme) if r == "COMMON"
-                           else item_card(p, theme, wide=r == "UNCOMMON"))
+            if p["name"] == "Mana":
+                files[slug] = legendary_banner(p, theme)
+            elif p.get("mana_tool"):
+                files[slug] = item_card(p, theme, wide=True)
+            elif r == "COMMON":
+                files[slug] = common_chip(p, theme)
+            else:
+                files[slug] = item_card(p, theme, wide=r == "UNCOMMON")
         files.update({f"quest-{i + 1}": quest_note(q, theme, tilt) for i, (q, tilt) in enumerate(zip(QUESTS, (-2, 1.5, -1)))})
         for name, svg in files.items():
             (ASSETS / f"{name}-{theme}.svg").write_text(svg, encoding="utf-8")
