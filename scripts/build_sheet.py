@@ -20,13 +20,13 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 GH = "https://github.com/Yuuzulight/"
 # Crafted items, one level per project. Rarity comes from the live commit count
 # (the stored "commits" is only a fallback when GitHub can't be reached), unless
-# "rarity" overrides it. "map" puts a finished project on the road, in that order.
+# "rarity" overrides it.
 PROJECTS = [
     dict(name="Mana", commits=1489, type="Companion", stack="C# · JS · llama.cpp · Live2D",
          lines=["Windows AI companion with a Live2D avatar. Speech-to-text,", "LLM, TTS and screen awareness all run on your own PC."]),
-    dict(name="Hecate", commits=176, type="Scrying instrument", stack="Python · dbt · AWS", map=2,
+    dict(name="Hecate", commits=176, type="Scrying instrument", stack="Python · dbt · AWS",
          lines=["Tracks software projects and", "package trends across GitHub,", "GitLab, npm and PyPI."]),
-    dict(name="Folio", commits=2563, type="Forged tool", stack="C# · SkiaSharp", map=5,
+    dict(name="Folio", commits=2563, type="Forged tool", stack="C# · SkiaSharp",
          lines=["Renders Mana’s", "interactive HTML", "artifacts"]),
     dict(name="Arcana", commits=124, type="Forged tool", stack="C# · Folio",
          lines=["Browser runtime", "for apps and agents", "powered by Folio"]),
@@ -36,11 +36,11 @@ PROJECTS = [
          lines=["Hardware-adaptive engine for", "local LLM inference, with", "an optional Mana adapter."]),
     dict(name="Euphonia", commits=131, type="Forged tool", stack="Windows · Web",
          lines=["Voice-feminisation training", "with pitch and resonance", "tracking across recordings."]),
-    dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin", map=4,
+    dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin",
          lines=["Obsidian vault", "as AI memory"]),
-    dict(name="Argos", commits=38, type="Forged tool", stack="C++ · Direct2D", map=3,
+    dict(name="Argos", commits=38, type="Forged tool", stack="C++ · Direct2D",
          lines=["Win32 / Direct2D widget", "engine, zero deps"]),
-    dict(name="Veritarach", commits=32, type="Scrying instrument", stack="Python · PyTorch", map=1,
+    dict(name="Veritarach", commits=32, type="Scrying instrument", stack="Python · PyTorch",
          lines=["DeBERTa AI-text", "detector, served live"]),
     dict(name="Rozetta", commits=15, type="Companion", stack="Python · MCP",
          lines=["Gives AI clients access to", "YouTube transcripts and", "public video statistics."]),
@@ -89,7 +89,7 @@ def rarity(p):
 
 NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 LEVEL = len(PROJECTS)
-ROAD = [p["name"] for p in sorted((p for p in PROJECTS if "map" in p), key=lambda p: p["map"])]
+ROAD = ("Veritarach", "Hecate", "Folio", "Arcana", "Sylphira", "Aether")
 
 NAME = "YUUZULIGHT"
 TAGLINE = [f"Level {LEVEL} Artificer who tinkers with local-first AI,", "native Windows tools and data & ML."]
@@ -375,7 +375,7 @@ def sheet(theme):
     out += [t(70, 1014 + 20 * i, line, "body") for i, line in enumerate(IDEAL)]
     out += [t(510, 1014 + 20 * i, line, "body") for i, line in enumerate(FLAW)]
 
-    # map: the road so far, one stop per finished project in completion order
+    # Map: the road so far, with one stop per featured project.
     out += [f'<rect x="50" y="{MY}" width="900" height="200" rx="10" class="panel"/>', t(70, MY + 24, "THE ROAD SO FAR", "label")]
     out.append(f'<g fill="none" stroke="{c["lilac"]}" stroke-opacity=".35">'
                + "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx - k * 16}" ry="{ry - k * 7}" transform="rotate({rot} {cx} {cy})"/>'
@@ -633,7 +633,7 @@ def check():
     assert THEMES["day"].keys() == THEMES["night"].keys(), "themes must define the same colours"
     assert [rarity(dict(commits=n)) for n in (1489, 200, 199, 50, 49, 25, 6)] == \
         ["LEGENDARY", "VERY RARE", "RARE", "RARE", "UNCOMMON", "UNCOMMON", "COMMON"]
-    assert ROAD == ["Veritarach", "Hecate", "Argos", "Hephastion", "Folio"]
+    assert len(ROAD) == len(set(ROAD)) and set(ROAD) <= PROJECTS_BY_NAME.keys()
     assert LEVEL == len(PROJECTS) and FIELDS[0][0] == f"Artificer {LEVEL}"
     assert rarity(dict(commits=6, rarity="RARE")) == "RARE"
 
@@ -642,7 +642,7 @@ if __name__ == "__main__":
     check()
     refresh_commits()
     for theme in THEMES:
-        files = {"character-sheet": sheet(theme), "equipment": equipment_panel(theme)}
+        files = {"character-sheet-road": sheet(theme), "equipment": equipment_panel(theme)}
         files.update({f"header-{slug}": header(title, theme) for slug, title in HEADERS.items()})
         for p in PROJECTS:
             r, slug = rarity(p), item_asset(p["name"])

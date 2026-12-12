@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/character-sheet-night.svg" />
-    <img src="assets/character-sheet-day.svg" width="100%" alt="Character sheet for Yuuzulight, an Artificer (Cartographer), Neutral Good, who tinkers with local-first AI, native Windows tools and data and ML. The main quest is Mana." />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/character-sheet-road-night.svg" />
+    <img src="assets/character-sheet-road-day.svg" width="100%" alt="Character sheet for Yuuzulight, a Neutral Good Artificer and Cartographer who works on local-first AI, native Windows tools, data and ML. The Road So Far passes Veritarach, Hecate, Folio, Arcana, Sylphira and Aether on the way to Mana, the main quest." />
   </picture>
 </p>
 
