@@ -32,6 +32,8 @@ PROJECTS = [
          lines=["Browser runtime", "for apps and agents", "powered by Folio"]),
     dict(name="Sylphira", commits=53, type="Forged tool", stack="Rust",
          lines=["Avatar engine for", "Mana and other apps", "in development"]),
+    dict(name="Aether", commits=14, type="Forged tool", stack="C++20 · CUDA",
+         lines=["Hardware-adaptive engine for", "local LLM inference, with", "an optional Mana adapter."]),
     dict(name="Euphonia", commits=131, type="Forged tool", stack="Windows · Web",
          lines=["Voice-feminisation training", "with pitch and resonance", "tracking across recordings."]),
     dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin", map=4,
@@ -49,10 +51,11 @@ PROJECTS = [
     dict(name="db-artisan", commits=6, type="Forged tool", stack="Agent skills",
          lines=["Agent skills for schemas and data pipelines"]),
 ]
+SIDE_QUESTS = ("Folio", "Arcana", "Sylphira", "Aether")
 OPTIONAL_QUESTS = ("Euphonia", "Rozetta", "Hecate", "Veracia")
 QUEST_SECTIONS = [
     ("main-quest", "Main Quest", ("Mana",), 1, "100%"),
-    ("side-quests", "Side Quests", ("Folio", "Arcana", "Sylphira"), 3, "32%"),
+    ("side-quests", "Side Quests", SIDE_QUESTS, 2, "48.5%"),
     ("optional-quests", "Optional Quests", OPTIONAL_QUESTS, 2, "48.5%"),
 ]
 PROJECTS_BY_NAME = {p["name"]: p for p in PROJECTS}
@@ -584,8 +587,11 @@ def picture(name, alt, width):
 
 
 def item_asset(name):
-    prefix = "optional-quest" if name in OPTIONAL_QUESTS else "item"
-    return f"{prefix}-{name.lower()}"
+    if name in SIDE_QUESTS:
+        return f"side-quest-{name.lower()}"
+    if name in OPTIONAL_QUESTS:
+        return f"optional-quest-{name.lower()}"
+    return f"item-{name.lower()}"
 
 
 def readme_block():

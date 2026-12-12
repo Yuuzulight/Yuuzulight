@@ -19,9 +19,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-folio-night.svg" /><img src="assets/item-folio-day.svg" width="32%" alt="Folio — Renders Mana’s interactive HTML artifacts" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Arcana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-arcana-night.svg" /><img src="assets/item-arcana-day.svg" width="32%" alt="Arcana — Browser runtime for apps and agents powered by Folio" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Sylphira"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/item-sylphira-night.svg" /><img src="assets/item-sylphira-day.svg" width="32%" alt="Sylphira — Avatar engine for Mana and other apps in development" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-folio-night.svg" /><img src="assets/side-quest-folio-day.svg" width="48.5%" alt="Folio — Renders Mana’s interactive HTML artifacts" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Arcana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-arcana-night.svg" /><img src="assets/side-quest-arcana-day.svg" width="48.5%" alt="Arcana — Browser runtime for apps and agents powered by Folio" /></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Yuuzulight/Sylphira"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-sylphira-night.svg" /><img src="assets/side-quest-sylphira-day.svg" width="48.5%" alt="Sylphira — Avatar engine for Mana and other apps in development" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Aether"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-aether-night.svg" /><img src="assets/side-quest-aether-day.svg" width="48.5%" alt="Aether — Hardware-adaptive engine for local LLM inference, with an optional Mana adapter." /></picture></a>
 </p>
 
 <p align="center">
