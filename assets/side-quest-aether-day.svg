@@ -1,5 +1,5 @@
 <svg width="500" height="300" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
-<title>Aether: Common forged tool</title>
+<title>Aether: Uncommon forged tool</title>
 <defs><style>
   .rar { font: bold 22px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; letter-spacing: 3px; }
   .nm { font: bold 40px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #3a2a5e; }
@@ -17,6 +17,6 @@
 <g fill="url(#pf)"><rect x="12" y="12" width="476" height="276" rx="12"/></g>
 <g fill="url(#grain)"><rect x="12" y="12" width="476" height="276" rx="12"/></g>
 <rect x="12" y="12" width="476" height="276" rx="12" fill="none" stroke="#b9a2f0" stroke-width="2"/>
-<path d="M41 45 l7 7 -7 7 -7 -7 Z" fill="none" stroke="#7d66b8" stroke-width="1.6"/><text x="60" y="60" class="rar" text-anchor="start" fill="#7d66b8">COMMON</text><text x="34" y="114" class="nm" text-anchor="start">Aether</text><text x="34" y="166" class="ds" text-anchor="start">Hardware-adaptive engine for</text><text x="34" y="202" class="ds" text-anchor="start">local LLM inference, with</text><text x="34" y="238" class="ds" text-anchor="start">an optional Mana adapter.</text><text x="34" y="262" class="st" text-anchor="start">C++20 · CUDA</text>
+<path d="M41 45 l7 7 -7 7 -7 -7 Z" fill="#7d66b8" stroke="#7d66b8" stroke-width="1.6"/><text x="60" y="60" class="rar" text-anchor="start" fill="#7d66b8">UNCOMMON</text><text x="34" y="114" class="nm" text-anchor="start">Aether</text><text x="34" y="166" class="ds" text-anchor="start">Hardware-adaptive engine for</text><text x="34" y="202" class="ds" text-anchor="start">local LLM inference, with</text><text x="34" y="238" class="ds" text-anchor="start">an optional Mana adapter.</text><text x="34" y="262" class="st" text-anchor="start">C++20 · CUDA</text>
 </g>
 </svg>
