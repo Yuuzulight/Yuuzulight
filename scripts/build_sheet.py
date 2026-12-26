@@ -22,37 +22,40 @@ GH = "https://github.com/Yuuzulight/"
 # (the stored "commits" is only a fallback when GitHub can't be reached), unless
 # "rarity" overrides it.
 PROJECTS = [
-    dict(name="Mana", commits=1489, type="Companion", stack="C# · JS · llama.cpp · Live2D",
-         lines=["Windows AI companion with a Live2D avatar. Speech-to-text,", "LLM, TTS and screen awareness all run on your own PC."]),
-    dict(name="Hecate", commits=176, type="Scrying instrument", stack="Python · dbt · AWS",
-         lines=["Tracks software projects and", "package trends across GitHub,", "GitLab, npm and PyPI."]),
-    dict(name="Folio", commits=2563, type="Forged tool", stack="C# · SkiaSharp",
-         lines=["Renders Mana’s", "interactive HTML", "artifacts"]),
-    dict(name="Arcana", commits=124, type="Forged tool", stack="C# · Folio",
-         lines=["Browser runtime", "for apps and agents", "powered by Folio"]),
-    dict(name="Sylphira", commits=53, type="Forged tool", stack="Rust",
-         lines=["Avatar engine for", "Mana and other apps", "in development"]),
-    dict(name="Aether", commits=14, type="Forged tool", stack="C++20 · CUDA",
-         lines=["Hardware-adaptive engine for", "local LLM inference, with", "an optional Mana adapter."]),
-    dict(name="Euphonia", commits=131, type="Forged tool", stack="Windows · Web",
-         lines=["Voice-feminisation training", "with pitch and resonance", "tracking across recordings."]),
+    dict(name="Mana", commits=3054, type="Companion", stack="Opt-in desktop control · Windows UIA + VisionGrounder",
+         lines=["A local-first Windows AI companion on one PC.",
+                "Aether runs inference. Elysia keeps durable memories.",
+                "Folio and Arcana provide sandboxed browsing.",
+                "She can code and test changes autonomously."]),
+    dict(name="Aether", commits=121, type="Inference engine", stack="CUDA Graphs · RTX 5080",
+         lines=["Local inference for a 35B MoE", "22+ tok/s in one 32-step decode", "Qwen3.6 · Q4_K_M"]),
+    dict(name="Elysia", commits=15, type="Memory store", stack="Pure Rust · FFI · v1.0.0",
+         lines=["Crash-safe local storage", "Peer sync with AEAD", "Raft consensus"]),
+    dict(name="Folio", commits=2612, type="Browser engine", stack=".NET 10 · Playwright / Puppeteer",
+         lines=["Sandboxed browser with CDP", "Chromium / Folio in 24 trials", "3.27× disk · 4.22× peak RSS"]),
+    dict(name="Arcana", commits=148, type="Browser runtime", stack="C# · Folio",
+         lines=["An agent browser runtime", "that gives Mana a page API", "over Folio’s sandbox."]),
+    dict(name="Sylphira", commits=59, type="Avatar engine", stack="Rust · Live2D · VRM",
+         lines=["A desktop avatar engine", "for Mana and other apps", "with a sprite fallback."]),
+    dict(name="Argos", commits=122, type="Desktop bar", stack="Win32 · Direct2D · v1.2 features",
+         lines=["A glass bar with Chroma tint,", "a window switcher and", "a notification pill."]),
+    dict(name="Mnimi", commits=19, type="Audio codec", stack="Rust · Browser WASM studio",
+         lines=["A lossless audio codec for", "byte-exact WAV archives.", "Neural gains are estimates."]),
+    dict(name="Euphonia", commits=150, type="Voice tracker", stack="Windows · Web",
+         lines=["Track pitch and resonance", "locally during voice", "feminisation practice."]),
+    dict(name="Veracia", commits=33, type="Evaluation harness", stack="Python",
+         lines=["Evaluate RAG, text", "classification and multilingual", "model routing."]),
     dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin",
          lines=["Obsidian vault", "as AI memory"]),
-    dict(name="Argos", commits=38, type="Forged tool", stack="C++ · Direct2D",
-         lines=["Win32 / Direct2D widget", "engine, zero deps"]),
     dict(name="Veritarach", commits=32, type="Scrying instrument", stack="Python · PyTorch",
          lines=["DeBERTa AI-text", "detector, served live"]),
-    dict(name="Rozetta", commits=15, type="Companion", stack="Python · MCP",
-         lines=["Gives AI clients access to", "YouTube transcripts and", "public video statistics."]),
-    dict(name="Veracia", commits=12, type="Scrying instrument", stack="Python",
-         lines=["Evaluates retrieval-augmented", "generation, text classification", "and multilingual model routing."]),
     dict(name="Wisp", commits=6, type="Companion", stack="Python",
          lines=["Cited answers on top of SearXNG"]),
     dict(name="db-artisan", commits=6, type="Forged tool", stack="Agent skills",
          lines=["Agent skills for schemas and data pipelines"]),
 ]
-SIDE_QUESTS = ("Folio", "Arcana", "Sylphira", "Aether")
-OPTIONAL_QUESTS = ("Euphonia", "Rozetta", "Hecate", "Veracia")
+SIDE_QUESTS = ("Aether", "Elysia", "Folio", "Arcana", "Sylphira")
+OPTIONAL_QUESTS = ("Argos", "Mnimi", "Euphonia", "Veracia")
 QUEST_SECTIONS = [
     ("main-quest", "Main Quest", ("Mana",), 1, "100%"),
     ("side-quests", "Side Quests", SIDE_QUESTS, 2, "48.5%"),
@@ -89,10 +92,10 @@ def rarity(p):
 
 NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 LEVEL = len(PROJECTS)
-ROAD = ("Veritarach", "Hecate", "Folio", "Arcana", "Sylphira", "Aether")
+ROAD = ("Folio", "Arcana", "Elysia", "Aether")
 
 NAME = "YUUZULIGHT"
-TAGLINE = [f"Level {LEVEL} Artificer who tinkers with local-first AI,", "native Windows tools and data & ML."]
+TAGLINE = [f"Level {LEVEL} Artificer building local AI,", "Windows tools and ML experiments."]
 FIELDS = [  # (value, label), one slim row
     (f"Artificer {LEVEL}", "CLASS & LEVEL"), ("Cartographer", "SUBCLASS"),
     ("Solo Developer", "BACKGROUND"), ("Neutral Good", "ALIGNMENT"),
@@ -128,11 +131,11 @@ QUESTS = [  # (title lines, objective lines, reward lines, link)
      GH + "Mana/blob/main/docs/quick_start_windows.md"),
     (["Browse the", "armory"], ["Look through every", "repository."], ["A new tool", "for your pack."],
      "https://github.com/Yuuzulight?tab=repositories"),
-    (["Consult the", "atlas"], ["Explore the", "portfolio."], ["Every project,", "with write-ups."], "https://yuuzulight.github.io"),
+    (["Consult the", "atlas"], ["Explore the", "portfolio."], ["Project notes", "and demos."], "https://mashironlabs.com"),
 ]
 EQUIPMENT = [
-    ("WEAPONS", ["C++", "C# / .NET", "Python", "TypeScript"]),
-    ("ARMOR & TOOLS", ["Half plate (Docker)", "Kubernetes", "dbt", "PyTorch"]),
+    ("WEAPONS", ["C++", "C# / .NET", "Rust", "Python", "TypeScript"]),
+    ("ARMOR & TOOLS", ["Half plate (Docker)", "CUDA", "Astro", "PyTorch"]),
     ("PACK", ["Tinker's tools (VS Code)", "llama.cpp", "whisper.cpp", "Live2D", "SkiaSharp", "Direct2D"]),
 ]
 # Mana's crystal, from her character design: a slender faceted shard in violet-blue
@@ -161,15 +164,15 @@ SPELL_ATTACK = PROF + MODS[SPELL_ABILITY]
 RIBBON = ("#8d6ee2", "#7c5bd6", "#5f41b8")  # amethyst on both sheets
 THEMES = {
     "day": dict(
-        paper=("#f6f0ff", "#ece2ff", "#e0d2fb"), ink="#3a2a5e", ink_soft="#4f4270", label="#8a74c8",
-        gloss="#7d66b8", lilac="#b9a2f0", line="#cdb9f5", panel="#ffffff", panel_op=".6", oval="#ffffff",
+        paper=("#fff9e8", "#fff1cc", "#efd39a"), ink="#3a2a5e", ink_soft="#4f4270", label="#80551b",
+        gloss="#664496", lilac="#b9a2f0", line="#c89d52", panel="#ffffff", panel_op=".6", oval="#ffffff",
         accent="#7c5bd6", trail="#5f41b8", grain="#3a2a5e", grain_op=1, vignette=("#7c5bd6", ".14"),
-        moon=("#fdfbff", "1"), moon_halo=("#d9c8fb", ".75"), moon_rim="#c3adf2", crater="#e6dbfb", legendary="#c24f8c", blossom="#f4a9cf", branch="#8a6fd0",
+        moon=("#fdfbff", "1"), moon_halo=("#ebc57c", ".75"), moon_rim="#c3adf2", crater="#e6dbfb", legendary="#c24f8c", blossom="#f4a9cf", branch="#8a6fd0",
         lantern=("#f7dbe9", "#e3b3cf"), lantern_glow=("#f7b3d6", ".3"), wisp=("#8fe3dc", ".7"), wisp_core="#ffffff"),
     "night": dict(
-        paper=("#2a2358", "#211b48", "#171233"), ink="#f1eaff", ink_soft="#d9ccf7", label="#a997e8",
-        gloss="#b9a6f0", lilac="#7a66c0", line="#4d4190", panel="#2e2760", panel_op=".55", oval="#1c1740",
-        accent="#b59cf6", trail="#cdb9f5", grain="#e9dcff", grain_op=.5, vignette=("#07051a", ".45"),
+        paper=("#192847", "#111a35", "#080e22"), ink="#f1eaff", ink_soft="#d9ccf7", label="#a997e8",
+        gloss="#b9a6f0", lilac="#7a66c0", line="#4d4190", panel="#1d294d", panel_op=".55", oval="#1c1740",
+        accent="#83eafa", trail="#c89d52", grain="#e9dcff", grain_op=.5, vignette=("#07051a", ".45"),
         moon=("#efe6ff", "1"), moon_halo=("#f4ecff", ".45"), moon_rim="#efe6ff", crater="#ddd0f7", legendary="#f7b3d6", blossom="#f7b3d6", branch="#a58be6",
         lantern=("#f2c6e0", "#f7b3d6"), lantern_glow=("#f7b3d6", ".75"), wisp=("#9ff0ec", ".95"), wisp_core="#e9fffd"),
 }
@@ -381,7 +384,7 @@ def sheet(theme):
                + "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx - k * 16}" ry="{ry - k * 7}" transform="rotate({rot} {cx} {cy})"/>'
                          for cx, cy, rx, ry, rot in [(300, MY + 118, 64, 20, -6), (600, MY + 116, 58, 18, 5)] for k in range(3))
                + '</g>')
-    stops = ([(150, MY + 116)] + [(240 + i * 490 / (len(ROAD) - 1), MY + (84 if i % 2 == 0 else 146)) for i in range(len(ROAD))]
+    stops = ([(150, MY + 116)] + [(240 + i * 432 / (len(ROAD) - 1), MY + (84 if i % 2 == 0 else 146)) for i in range(len(ROAD))]
              + [(812, MY + 124)])
     out.append(f'<path d="{smooth(stops)}" fill="none" stroke="{c["trail"]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>')
     for i, (x, y) in enumerate(stops[:-1]):  # wisps breathe in turn along the trail
@@ -451,7 +454,7 @@ CARD_CSS = """
   .tl {{ font: bold 32px {serif}; fill: {ink}; }}
   .eq {{ font: 30px {serif}; fill: {soft}; }}
 """
-TIER_GLOW = {"day": "#b59cf6", "night": "#c9b3f5"}  # pearl glow for Very Rare
+TIER_GLOW = {"day": "#83eafa", "night": "#c9b3f5"}  # pearl glow for Very Rare
 
 
 def tier_frame(w, h, tier, c, theme):
@@ -501,7 +504,7 @@ def item_card(p, theme, wide=False):
     r = rarity(p)
     w, h = (500, 300) if wide else (330, 300)
     body = [rarity_label(34, 60, r, c), t(34, 114, p["name"], "nm")]
-    body += [t(34, 166 + 36 * i, line, "ds") for i, line in enumerate(p["lines"])]
+    body += [t(34, 151 + 34 * i, line, "ds") for i, line in enumerate(p["lines"])]
     tight = len(p["stack"]) > (30 if wide else 20)  # keep long stack lines clear of the border
     body.append(t(34, 262, p["stack"], "st", extra=' style="font-size:21px"' if tight else ""))
     return panel_svg(w, h, theme, "".join(body), f'{p["name"]}: {r.title()} {p["type"].lower()}', tier=r)
@@ -530,18 +533,18 @@ def legendary_banner(p, theme):
     c = THEMES[theme]
     glow = (f'<radialGradient id="halo"><stop offset="0" stop-color="{CRYSTAL["glow"]}" stop-opacity=".7"/>'
             f'<stop offset="1" stop-color="{CRYSTAL["glow"]}" stop-opacity="0"/></radialGradient>')
-    body = ['<circle cx="872" cy="146" r="140" fill="url(#halo)"/>', crystal(872, 146, 1.3),
+    body = ['<circle cx="872" cy="180" r="140" fill="url(#halo)"/>', crystal(872, 180, 1.3),
             "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{CRYSTAL["glow"]}" fill-opacity=".8"/>' for x, y, r in ((798, 84, 3), (944, 222, 2.5), (936, 70, 2))),
             rarity_label(44, 66, "LEGENDARY", c, "LEGENDARY · BEING CRAFTED · MAIN QUEST"),
             f'<text x="44" y="136" font-family="{escape(SERIF)}" font-size="64" font-weight="bold" fill="{c["ink"]}">{escape(p["name"])}</text>']
-    body += [f'<text x="44" y="{184 + 36 * i}" font-family="{escape(SERIF)}" font-size="28" fill="{c["ink_soft"]}">{escape(line)}</text>'
+    body += [f'<text x="44" y="{175 + 34 * i}" font-family="{escape(SERIF)}" font-size="28" fill="{c["ink_soft"]}">{escape(line)}</text>'
              for i, line in enumerate(p["lines"])]
-    body += [t(44, 260, p["stack"], "st"), blossom(956, 46, 11, c), blossom(928, 34, 7, c), blossom(958, 76, 6, c)]
-    return panel_svg(1000, 290, theme, "".join(body), f'{p["name"]}: legendary companion, being crafted, the main quest',
+    body += [t(44, 334, p["stack"], "st"), blossom(956, 46, 11, c), blossom(928, 34, 7, c), blossom(958, 76, 6, c)]
+    return panel_svg(1000, 370, theme, "".join(body), f'{p["name"]}: legendary companion, being crafted, the main quest',
                      extra_defs=glow, tier="LEGENDARY")
 
 
-NOTE_PAPER = {"day": ("#fcfaff", "#d9c8fb"), "night": ("#ebe2fb", "#b9a2f0")}  # (paper, edge and fold)
+NOTE_PAPER = {"day": ("#fff8df", "#ebc57c"), "night": ("#ebe2fb", "#b9a2f0")}  # (paper, edge and fold)
 
 
 def quest_note(q, theme, tilt):
@@ -553,7 +556,7 @@ def quest_note(q, theme, tilt):
     top = " ".join(f"L{x} {20 + rnd.uniform(-4, 4):.1f}" for x in range(20, w - 19, 10))
     outline = f"M20 20 {top} L{w - 20} {h - 60} L{w - 60} {h - 20} L20 {h - 20} Z"
     fold = f"M{w - 20} {h - 60} L{w - 60} {h - 20} L{w - 54} {h - 54} Z"
-    ink, soft, label = "#3a2a5e", "#4f4270", "#8a74c8"  # plum ink on paper in both modes
+    ink, soft, label = "#3a2a5e", "#4f4270", "#80551b"  # plum ink on paper in both modes
     body = [f'<path d="{outline}" fill="{paper}" stroke="{edge}" stroke-width="2"/>',
             f'<path d="{fold}" fill="{edge}"/>',
             f'<circle cx="165" cy="44" r="10" fill="{THEMES[theme]["blossom"]}"/><circle cx="162" cy="41" r="3" fill="#fff" fill-opacity=".7"/>']
@@ -597,7 +600,7 @@ def item_asset(name):
 def readme_block():
     """The generated part of README.md, between the items markers."""
     def card(p, width):
-        alt = p["name"] + " — " + " ".join(p["lines"])
+        alt = p["name"] + " — " + " ".join(p["lines"]) + " · " + p["stack"]
         return f'  <a href="{GH}{p["name"]}">{picture(item_asset(p["name"]), alt, width)}</a>'
 
     def rows(items, per_row, width):
