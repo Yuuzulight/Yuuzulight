@@ -1,15 +1,15 @@
 <svg width="330" height="400" viewBox="0 0 330 400" xmlns="http://www.w3.org/2000/svg">
 <title>Quest: Browse the armory</title>
 <g transform="rotate(1.5 165.0 200.0)">
-<path d="M20 20 L20 19.6 L30 21.0 L40 19.5 L50 18.6 L60 19.3 L70 16.7 L80 20.1 L90 22.3 L100 18.9 L110 21.0 L120 20.5 L130 19.8 L140 17.4 L150 19.8 L160 20.0 L170 16.2 L180 22.9 L190 21.9 L200 21.0 L210 18.0 L220 21.1 L230 22.8 L240 19.6 L250 23.2 L260 22.7 L270 17.3 L280 19.3 L290 16.7 L300 20.5 L310 21.0 L310 340 L270 380 L20 380 Z" fill="#fcfaff" stroke="#d9c8fb" stroke-width="2"/>
-<path d="M310 340 L270 380 L276 346 Z" fill="#d9c8fb"/>
+<path d="M20 20 L20 19.6 L30 21.0 L40 19.5 L50 18.6 L60 19.3 L70 16.7 L80 20.1 L90 22.3 L100 18.9 L110 21.0 L120 20.5 L130 19.8 L140 17.4 L150 19.8 L160 20.0 L170 16.2 L180 22.9 L190 21.9 L200 21.0 L210 18.0 L220 21.1 L230 22.8 L240 19.6 L250 23.2 L260 22.7 L270 17.3 L280 19.3 L290 16.7 L300 20.5 L310 21.0 L310 340 L270 380 L20 380 Z" fill="#fff8df" stroke="#ebc57c" stroke-width="2"/>
+<path d="M310 340 L270 380 L276 346 Z" fill="#ebc57c"/>
 <circle cx="165" cy="44" r="10" fill="#f4a9cf"/><circle cx="162" cy="41" r="3" fill="#fff" fill-opacity=".7"/>
 <text x="40" y="96" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="32" font-weight="bold" fill="#3a2a5e">Browse the</text>
 <text x="40" y="132" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="32" font-weight="bold" fill="#3a2a5e">armory</text>
-<text x="40" y="182" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#8a74c8">OBJECTIVE</text>
+<text x="40" y="182" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#80551b">OBJECTIVE</text>
 <text x="40" y="216" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">Look through every</text>
 <text x="40" y="248" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">repository.</text>
-<text x="40" y="298" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#8a74c8">REWARD</text>
+<text x="40" y="298" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#80551b">REWARD</text>
 <text x="40" y="332" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">A new tool</text>
 <text x="40" y="364" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">for your pack.</text>
 </g>

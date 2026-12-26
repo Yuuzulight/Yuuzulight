@@ -1,7 +1,7 @@
 <svg width="1000" height="1290" viewBox="0 0 1000 1290" xmlns="http://www.w3.org/2000/svg">
 <title>Yuuzulight: Artificer 14 (Cartographer), Neutral Good</title>
 <defs><style>
-  .label { font: 14px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; letter-spacing: 2px; fill: #8a74c8; }
+  .label { font: 14px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; letter-spacing: 2px; fill: #80551b; }
   .value { font: 20px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #3a2a5e; }
   .tag { font: italic 34px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #3a2a5e; }
   .big { font: bold 36px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #3a2a5e; }
@@ -9,19 +9,19 @@
   .save { font: 15px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #4f4270; }
   .head { font: bold 17px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #3a2a5e; }
   .stop { font: bold 15px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #3a2a5e; }
-  .gloss { font: italic 15px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #7d66b8; }
+  .gloss { font: italic 15px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #664496; }
   .num { font: bold 17px Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif; fill: #3a2a5e; }
-  .panel { fill: #ffffff; fill-opacity: .6; stroke: #cdb9f5; stroke-width: 1.4; }
-  .rule { stroke: #cdb9f5; }
+  .panel { fill: #ffffff; fill-opacity: .6; stroke: #c89d52; stroke-width: 1.4; }
+  .rule { stroke: #c89d52; }
   .petal { animation: drift linear infinite; }
   @keyframes drift { from { transform: translate(-60px, -700px) rotate(0deg) } to { transform: translate(60px, 700px) rotate(300deg) } }
   .wisp { animation: breathe 4s ease-in-out infinite; }
   @keyframes breathe { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
   @media (prefers-reduced-motion: reduce) { .petal, .wisp { animation: none } }
 </style>
-<linearGradient id="paperFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f0ff"/><stop offset=".55" stop-color="#ece2ff"/><stop offset="1" stop-color="#e0d2fb"/></linearGradient>
+<linearGradient id="paperFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9e8"/><stop offset=".55" stop-color="#fff1cc"/><stop offset="1" stop-color="#efd39a"/></linearGradient>
 <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".7" stop-color="#7c5bd6" stop-opacity="0"/><stop offset="1" stop-color="#7c5bd6" stop-opacity=".14"/></radialGradient>
-<radialGradient id="moonHalo"><stop offset="0" stop-color="#d9c8fb" stop-opacity=".75"/><stop offset="1" stop-color="#d9c8fb" stop-opacity="0"/></radialGradient>
+<radialGradient id="moonHalo"><stop offset="0" stop-color="#ebc57c" stop-opacity=".75"/><stop offset="1" stop-color="#ebc57c" stop-opacity="0"/></radialGradient>
 <radialGradient id="lanternGlow"><stop offset="0" stop-color="#f7b3d6" stop-opacity=".3"/><stop offset="1" stop-color="#f7b3d6" stop-opacity="0"/></radialGradient>
 <radialGradient id="wispGlow"><stop offset="0" stop-color="#8fe3dc" stop-opacity=".7"/><stop offset="1" stop-color="#8fe3dc" stop-opacity="0"/></radialGradient>
 <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6ee2"/><stop offset="1" stop-color="#7c5bd6"/></linearGradient>
@@ -54,8 +54,8 @@
 <circle r="19" fill="none" stroke="#c9b3f5" stroke-width="1.5"/>
 <path d="M-13 -12 A 18 18 0 0 1 8 -17" fill="none" stroke="#efe7ff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
 <text y="8" text-anchor="middle" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="22" font-weight="bold" fill="#efe7ff">Y</text></g>
-<text x="500" y="208" class="tag" text-anchor="middle">Level 14 Artificer who tinkers with local-first AI,</text>
-<text x="500" y="250" class="tag" text-anchor="middle">native Windows tools and data &amp; ML.</text>
+<text x="500" y="208" class="tag" text-anchor="middle">Level 14 Artificer building local AI,</text>
+<text x="500" y="250" class="tag" text-anchor="middle">Windows tools and ML experiments.</text>
 <rect x="50" y="276" width="900" height="64" rx="8" class="panel"/>
 <text x="162.5" y="305" class="value" text-anchor="middle">Artificer 14</text>
 <text x="162.5" y="327" class="label" text-anchor="middle">CLASS &amp; LEVEL</text>
@@ -159,7 +159,7 @@
 <circle cx="76" cy="884" r="6" fill="none" stroke="#7c5bd6" stroke-width="1.5"/>
 <text x="90" y="890" class="num" text-anchor="start">+2</text>
 <text x="126" y="890" class="body">Perception <tspan class="gloss">· screen awareness</tspan></text>
-<rect x="70" y="904" width="390" height="34" rx="17" fill="#ffffff" fill-opacity=".7" stroke="#cdb9f5"/>
+<rect x="70" y="904" width="390" height="34" rx="17" fill="#ffffff" fill-opacity=".7" stroke="#c89d52"/>
 <text x="90" y="927" class="num" text-anchor="start">12</text>
 <text x="126" y="927" class="label" text-anchor="start">PASSIVE PERCEPTION</text>
 <rect x="510" y="684" width="440" height="266" rx="10" class="panel"/>
@@ -181,35 +181,29 @@
 <rect x="50" y="1060" width="900" height="200" rx="10" class="panel"/>
 <text x="70" y="1084" class="label" text-anchor="start">THE ROAD SO FAR</text>
 <g fill="none" stroke="#b9a2f0" stroke-opacity=".35"><ellipse cx="300" cy="1178" rx="64" ry="20" transform="rotate(-6 300 1178)"/><ellipse cx="300" cy="1178" rx="48" ry="13" transform="rotate(-6 300 1178)"/><ellipse cx="300" cy="1178" rx="32" ry="6" transform="rotate(-6 300 1178)"/><ellipse cx="600" cy="1176" rx="58" ry="18" transform="rotate(5 600 1176)"/><ellipse cx="600" cy="1176" rx="42" ry="11" transform="rotate(5 600 1176)"/><ellipse cx="600" cy="1176" rx="26" ry="4" transform="rotate(5 600 1176)"/></g>
-<path d="M150 1176 C165.0 1170.7 208.7 1139.0 240.0 1144.0 C271.3 1149.0 305.3 1206.0 338.0 1206.0 C370.7 1206.0 403.3 1144.0 436.0 1144.0 C468.7 1144.0 501.3 1206.0 534.0 1206.0 C566.7 1206.0 599.3 1144.0 632.0 1144.0 C664.7 1144.0 700.0 1199.3 730.0 1206.0 C760.0 1212.7 798.3 1187.7 812.0 1184.0" fill="none" stroke="#5f41b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+<path d="M150 1176 C165.0 1170.7 201.0 1139.0 240.0 1144.0 C279.0 1149.0 336.0 1206.0 384.0 1206.0 C432.0 1206.0 480.0 1144.0 528.0 1144.0 C576.0 1144.0 624.7 1199.3 672.0 1206.0 C719.3 1212.7 788.7 1187.7 812.0 1184.0" fill="none" stroke="#5f41b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
 <circle class="wisp" cx="150.0" cy="1176" r="22" fill="url(#wispGlow)" style="animation-delay:0.0s"/>
 <circle class="wisp" cx="240.0" cy="1144" r="22" fill="url(#wispGlow)" style="animation-delay:-0.8s"/>
-<circle class="wisp" cx="338.0" cy="1206" r="22" fill="url(#wispGlow)" style="animation-delay:-1.6s"/>
-<circle class="wisp" cx="436.0" cy="1144" r="22" fill="url(#wispGlow)" style="animation-delay:-2.4s"/>
-<circle class="wisp" cx="534.0" cy="1206" r="22" fill="url(#wispGlow)" style="animation-delay:-3.2s"/>
-<circle class="wisp" cx="632.0" cy="1144" r="22" fill="url(#wispGlow)" style="animation-delay:-4.0s"/>
-<circle class="wisp" cx="730.0" cy="1206" r="22" fill="url(#wispGlow)" style="animation-delay:-4.8s"/>
+<circle class="wisp" cx="384.0" cy="1206" r="22" fill="url(#wispGlow)" style="animation-delay:-1.6s"/>
+<circle class="wisp" cx="528.0" cy="1144" r="22" fill="url(#wispGlow)" style="animation-delay:-2.4s"/>
+<circle class="wisp" cx="672.0" cy="1206" r="22" fill="url(#wispGlow)" style="animation-delay:-3.2s"/>
 <circle cx="150" cy="1176" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
 <text x="150" y="1208" class="stop" text-anchor="middle">Set out</text>
 <circle cx="240.0" cy="1144" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
-<text x="240.0" y="1122" class="stop" text-anchor="middle">Veritarach</text>
-<circle cx="338.0" cy="1206" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
-<text x="338.0" y="1240" class="stop" text-anchor="middle">Hecate</text>
-<circle cx="436.0" cy="1144" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
-<text x="436.0" y="1122" class="stop" text-anchor="middle">Folio</text>
-<circle cx="534.0" cy="1206" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
-<text x="534.0" y="1240" class="stop" text-anchor="middle">Arcana</text>
-<circle cx="632.0" cy="1144" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
-<text x="632.0" y="1122" class="stop" text-anchor="middle">Sylphira</text>
-<circle cx="730.0" cy="1206" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
-<text x="730.0" y="1240" class="stop" text-anchor="middle">Aether</text>
+<text x="240.0" y="1122" class="stop" text-anchor="middle">Folio</text>
+<circle cx="384.0" cy="1206" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
+<text x="384.0" y="1240" class="stop" text-anchor="middle">Arcana</text>
+<circle cx="528.0" cy="1144" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
+<text x="528.0" y="1122" class="stop" text-anchor="middle">Elysia</text>
+<circle cx="672.0" cy="1206" r="6" fill="#ffffff" stroke="#5f41b8" stroke-width="2"/>
+<text x="672.0" y="1240" class="stop" text-anchor="middle">Aether</text>
 <path d="M800 1172 L824 1196 M824 1172 L800 1196" stroke="#7c5bd6" stroke-width="5" stroke-linecap="round"/>
 <text x="812" y="1222" class="label" text-anchor="middle">MAIN QUEST: MANA</text>
 <text x="812" y="1239" class="gloss" text-anchor="middle">in progress</text>
 <g transform="translate(900 1158)">
 <circle r="44" fill="#ffffff" fill-opacity=".6" stroke="#b9a2f0"/>
 <circle r="37" fill="none" stroke="#b9a2f0" stroke-dasharray="1 4"/>
-<g transform="rotate(45)"><path d="M0 0 L0.0 -24.0 L2.9 -5.3 Z M0 0 L24.0 0.0 L5.3 2.9 Z M0 0 L0.0 24.0 L-2.9 5.3 Z M0 0 L-24.0 0.0 L-5.3 -2.9 Z" fill="#cdb9f5"/></g>
+<g transform="rotate(45)"><path d="M0 0 L0.0 -24.0 L2.9 -5.3 Z M0 0 L24.0 0.0 L5.3 2.9 Z M0 0 L0.0 24.0 L-2.9 5.3 Z M0 0 L-24.0 0.0 L-5.3 -2.9 Z" fill="#c89d52"/></g>
 <path d="M0 0 L0.0 -34.0 L3.8 -7.0 Z M0 0 L34.0 0.0 L7.0 3.8 Z M0 0 L0.0 34.0 L-3.8 7.0 Z M0 0 L-34.0 0.0 L-7.0 -3.8 Z" fill="#7c5bd6"/>
 <circle r="4" fill="#ffffff"/>
 <text x="0" y="-50" class="head" text-anchor="middle">N</text>

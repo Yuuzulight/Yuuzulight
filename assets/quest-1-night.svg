@@ -6,10 +6,10 @@
 <circle cx="165" cy="44" r="10" fill="#f7b3d6"/><circle cx="162" cy="41" r="3" fill="#fff" fill-opacity=".7"/>
 <text x="40" y="96" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="32" font-weight="bold" fill="#3a2a5e">Summon a</text>
 <text x="40" y="132" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="32" font-weight="bold" fill="#3a2a5e">companion</text>
-<text x="40" y="182" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#8a74c8">OBJECTIVE</text>
+<text x="40" y="182" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#80551b">OBJECTIVE</text>
 <text x="40" y="216" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">Set up Mana</text>
 <text x="40" y="248" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">on your PC.</text>
-<text x="40" y="298" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#8a74c8">REWARD</text>
+<text x="40" y="298" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="18" letter-spacing="3" fill="#80551b">REWARD</text>
 <text x="40" y="332" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">A companion that</text>
 <text x="40" y="364" font-family="Georgia, &#x27;Palatino Linotype&#x27;, &#x27;Book Antiqua&#x27;, &#x27;Times New Roman&#x27;, serif" font-size="28" fill="#4f4270">talks back.</text>
 </g>
