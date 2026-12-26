@@ -19,7 +19,7 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 # ---------------------------------------------------------------- data
 GH = "https://github.com/Yuuzulight/"
 # Crafted items, one level per project. Rarity comes from the live commit count
-# (the stored "commits" is only a fallback when GitHub can't be reached), unless
+# (fallback counts verified via GitHub default-branch API on 2026-12-27), unless
 # "rarity" overrides it.
 PROJECTS = [
     dict(name="Mana", commits=3054, type="Companion", stack="Opt-in desktop control · Windows UIA + VisionGrounder",
@@ -27,27 +27,35 @@ PROJECTS = [
                 "Aether runs inference. Elysia keeps durable memories.",
                 "Folio and Arcana provide sandboxed browsing.",
                 "She can code and test changes autonomously."]),
-    dict(name="Aether", commits=121, type="Inference engine", stack="CUDA Graphs · RTX 5080",
-         lines=["Local inference for a 35B MoE", "22+ tok/s in one 32-step decode", "Qwen3.6 · Q4_K_M"]),
+    # Separate RTX 5080 experiments. RAM is the median paired system change
+    # in Aether/docs/rtx5080-host-ram-376.md, including other processes.
+    dict(name="Aether", commits=121, type="Inference engine", stack="RTX 5080 · CUDA Graphs",
+         lines=["35B MoE · Qwen3.6 Q4_K_M", "22+ tok/s in one 32-step decode",
+                "Opt-in streaming · 6 GiB cap", "Peak system RAM change",
+                "−2.40 GiB median (3 pairs)"]),
     dict(name="Elysia", commits=15, type="Memory store", stack="Pure Rust · FFI · v1.0.0",
-         lines=["Crash-safe local storage", "Peer sync with AEAD", "Raft consensus"]),
+         lines=["Crash-safe local storage", "for durable memories",
+                "Peers sync offline changes", "with AEAD protection.", "Raft handles consensus."]),
     dict(name="Folio", commits=2612, type="Browser engine", stack=".NET 10 · Playwright / Puppeteer",
          lines=["Sandboxed browser with CDP", "Chromium / Folio in 24 trials", "3.27× disk · 4.22× peak RSS"]),
     dict(name="Arcana", commits=148, type="Browser runtime", stack="C# · Folio",
          lines=["An agent browser runtime", "that gives Mana a page API", "over Folio’s sandbox."]),
     dict(name="Sylphira", commits=59, type="Avatar engine", stack="Rust · Live2D · VRM",
          lines=["A desktop avatar engine", "for Mana and other apps", "with a sprite fallback."]),
-    dict(name="Argos", commits=122, type="Desktop bar", stack="Win32 · Direct2D · v1.2 features",
-         lines=["A glass bar with Chroma tint,", "a window switcher and", "a notification pill."]),
+    # Argos-1.1.0-Windows-AMD64.zip lists argos_bar.exe at 540160 bytes.
+    dict(name="Argos", commits=122, type="Desktop bar", stack="Win32 · Direct2D",
+         lines=["Glass bar with Chroma tint", "v1.2 features", "Switcher and notification pill",
+                "v1.1.0 Windows AMD64", "Bar executable ≈540 KB"]),
     dict(name="Mnimi", commits=19, type="Audio codec", stack="Rust · Browser WASM studio",
-         lines=["A lossless audio codec for", "byte-exact WAV archives.", "Neural gains are estimates."]),
+         lines=["A lossless audio codec", "that restores WAV files", "byte for byte.",
+                "Neural fusion gains remain", "research estimates."]),
     dict(name="Euphonia", commits=150, type="Voice tracker", stack="Windows · Web",
          lines=["Track pitch and resonance", "locally during voice", "feminisation practice."]),
     dict(name="Veracia", commits=33, type="Evaluation harness", stack="Python",
          lines=["Evaluate RAG, text", "classification and multilingual", "model routing."]),
-    dict(name="Hephastion", commits=51, type="Companion", stack="Python · Hermes plugin",
+    dict(name="Hephastion", commits=106, type="Companion", stack="Python · Hermes plugin",
          lines=["Obsidian vault", "as AI memory"]),
-    dict(name="Veritarach", commits=32, type="Scrying instrument", stack="Python · PyTorch",
+    dict(name="Veritarach", commits=35, type="Scrying instrument", stack="Python · PyTorch",
          lines=["DeBERTa AI-text", "detector, served live"]),
     dict(name="Wisp", commits=6, type="Companion", stack="Python",
          lines=["Cited answers on top of SearXNG"]),
@@ -503,10 +511,12 @@ def item_card(p, theme, wide=False):
     c = THEMES[theme]
     r = rarity(p)
     w, h = (500, 300) if wide else (330, 300)
+    if wide:
+        h += 34 * max(0, len(p["lines"]) - 3)
     body = [rarity_label(34, 60, r, c), t(34, 114, p["name"], "nm")]
     body += [t(34, 151 + 34 * i, line, "ds") for i, line in enumerate(p["lines"])]
     tight = len(p["stack"]) > (30 if wide else 20)  # keep long stack lines clear of the border
-    body.append(t(34, 262, p["stack"], "st", extra=' style="font-size:21px"' if tight else ""))
+    body.append(t(34, h - 38, p["stack"], "st", extra=' style="font-size:21px"' if tight else ""))
     return panel_svg(w, h, theme, "".join(body), f'{p["name"]}: {r.title()} {p["type"].lower()}', tier=r)
 
 

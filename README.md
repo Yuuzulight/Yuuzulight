@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Aether"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-aether-night.svg" /><img src="assets/side-quest-aether-day.svg" width="48.5%" alt="Aether — Local inference for a 35B MoE 22+ tok/s in one 32-step decode Qwen3.6 · Q4_K_M · CUDA Graphs · RTX 5080" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Elysia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-elysia-night.svg" /><img src="assets/side-quest-elysia-day.svg" width="48.5%" alt="Elysia — Crash-safe local storage Peer sync with AEAD Raft consensus · Pure Rust · FFI · v1.0.0" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Aether"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-aether-night.svg" /><img src="assets/side-quest-aether-day.svg" width="48.5%" alt="Aether — 35B MoE · Qwen3.6 Q4_K_M 22+ tok/s in one 32-step decode Opt-in streaming · 6 GiB cap Peak system RAM change −2.40 GiB median (3 pairs) · RTX 5080 · CUDA Graphs" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Elysia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-elysia-night.svg" /><img src="assets/side-quest-elysia-day.svg" width="48.5%" alt="Elysia — Crash-safe local storage for durable memories Peers sync offline changes with AEAD protection. Raft handles consensus. · Pure Rust · FFI · v1.0.0" /></picture></a>
 </p>
 
 <p align="center">
@@ -39,8 +39,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Argos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-argos-night.svg" /><img src="assets/optional-quest-argos-day.svg" width="48.5%" alt="Argos — A glass bar with Chroma tint, a window switcher and a notification pill. · Win32 · Direct2D · v1.2 features" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Mnimi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-mnimi-night.svg" /><img src="assets/optional-quest-mnimi-day.svg" width="48.5%" alt="Mnimi — A lossless audio codec for byte-exact WAV archives. Neural gains are estimates. · Rust · Browser WASM studio" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Argos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-argos-night.svg" /><img src="assets/optional-quest-argos-day.svg" width="48.5%" alt="Argos — Glass bar with Chroma tint v1.2 features Switcher and notification pill v1.1.0 Windows AMD64 Bar executable ≈540 KB · Win32 · Direct2D" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Mnimi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-mnimi-night.svg" /><img src="assets/optional-quest-mnimi-day.svg" width="48.5%" alt="Mnimi — A lossless audio codec that restores WAV files byte for byte. Neural fusion gains remain research estimates. · Rust · Browser WASM studio" /></picture></a>
 </p>
 
 <p align="center">
