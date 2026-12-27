@@ -27,31 +27,23 @@ PROJECTS = [
                 "Aether runs inference. Elysia keeps durable memories.",
                 "Folio and Arcana provide sandboxed browsing.",
                 "She can code and test changes autonomously."]),
-    # Separate RTX 5080 experiments. RAM is the median paired system change
-    # in Aether/docs/rtx5080-host-ram-376.md, including other processes.
-    dict(name="Aether", commits=121, type="Inference engine", stack="RTX 5080 · CUDA Graphs",
-         lines=["35B MoE · Qwen3.6 Q4_K_M", "22+ tok/s in one 32-step decode",
-                "Opt-in streaming · 6 GiB cap", "Peak system RAM change",
-                "−2.40 GiB median (3 pairs)"]),
-    dict(name="Elysia", commits=15, type="Memory store", stack="Pure Rust · FFI · v1.0.0",
-         lines=["Crash-safe local storage", "for durable memories",
-                "Peers sync offline changes", "with AEAD protection.", "Raft handles consensus."]),
-    dict(name="Folio", commits=2612, type="Browser engine", stack=".NET 10 · Playwright / Puppeteer",
+    dict(name="Aether", rarity="RARE", commits=121, type="Inference engine", stack="RTX 5080 · CUDA Graphs",
+         lines=["Local inference engine", "Qwen3.6 35B MoE · Q4_K_M", "Opt-in streaming"]),
+    dict(name="Elysia", rarity="COMMON", commits=15, type="Memory store", stack="Pure Rust · FFI · v1.0.0",
+         lines=["Crash-safe local storage", "AEAD protects peer sync", "Raft handles consensus"]),
+    dict(name="Folio", rarity="LEGENDARY", commits=2612, type="Browser engine", stack=".NET 10 · Playwright / Puppeteer",
          lines=["Sandboxed browser with CDP", "Chromium / Folio in 24 trials", "3.27× disk · 4.22× peak RSS"]),
-    dict(name="Arcana", commits=148, type="Browser runtime", stack="C# · Folio",
+    dict(name="Arcana", rarity="RARE", commits=148, type="Browser runtime", stack="C# · Folio",
          lines=["An agent browser runtime", "that gives Mana a page API", "over Folio’s sandbox."]),
-    dict(name="Sylphira", commits=59, type="Avatar engine", stack="Rust · Live2D · VRM",
+    dict(name="Sylphira", rarity="RARE", commits=59, type="Avatar engine", stack="Rust · Live2D · VRM",
          lines=["A desktop avatar engine", "for Mana and other apps", "with a sprite fallback."]),
-    # Argos-1.1.0-Windows-AMD64.zip lists argos_bar.exe at 540160 bytes.
-    dict(name="Argos", commits=122, type="Desktop bar", stack="Win32 · Direct2D",
-         lines=["Glass bar with Chroma tint", "v1.2 features", "Switcher and notification pill",
-                "v1.1.0 Windows AMD64", "Bar executable ≈540 KB"]),
-    dict(name="Mnimi", commits=19, type="Audio codec", stack="Rust · Browser WASM studio",
-         lines=["A lossless audio codec", "that restores WAV files", "byte for byte.",
-                "Neural fusion gains remain", "research estimates."]),
-    dict(name="Euphonia", commits=150, type="Voice tracker", stack="Windows · Web",
+    dict(name="Argos", rarity="RARE", commits=122, type="Desktop bar", stack="Win32 · Direct2D",
+         lines=["Glass bar with Chroma tint", "v1.2 includes a switcher", "and a notification pill."]),
+    dict(name="Mnimi", rarity="COMMON", commits=19, type="Audio codec", stack="Rust · Browser WASM studio",
+         lines=["A lossless audio codec", "that restores WAV files", "byte for byte."]),
+    dict(name="Euphonia", rarity="RARE", commits=150, type="Voice tracker", stack="Windows · Web",
          lines=["Track pitch and resonance", "locally during voice", "feminisation practice."]),
-    dict(name="Veracia", commits=33, type="Evaluation harness", stack="Python",
+    dict(name="Veracia", rarity="UNCOMMON", commits=33, type="Evaluation harness", stack="Python",
          lines=["Evaluate RAG, text", "classification and multilingual", "model routing."]),
     dict(name="Hephastion", commits=106, type="Companion", stack="Python · Hermes plugin",
          lines=["Obsidian vault", "as AI memory"]),
@@ -510,13 +502,20 @@ def rarity_label(x, y, r, c, text=None):
 def item_card(p, theme, wide=False):
     c = THEMES[theme]
     r = rarity(p)
-    w, h = (500, 300) if wide else (330, 300)
-    if wide:
-        h += 34 * max(0, len(p["lines"]) - 3)
-    body = [rarity_label(34, 60, r, c), t(34, 114, p["name"], "nm")]
-    body += [t(34, 151 + 34 * i, line, "ds") for i, line in enumerate(p["lines"])]
-    tight = len(p["stack"]) > (30 if wide else 20)  # keep long stack lines clear of the border
-    body.append(t(34, h - 38, p["stack"], "st", extra=' style="font-size:21px"' if tight else ""))
+    if p["name"] in SIDE_QUESTS + OPTIONAL_QUESTS:
+        assert len(p["lines"]) == 3, p["name"]
+        w, h = 500, 304
+        body = [rarity_label(32, 56, r, c), t(32, 112, p["name"], "nm")]
+        body += [t(32, 152 + 32 * i, line, "ds") for i, line in enumerate(p["lines"])]
+        body.append(t(32, 264, p["stack"], "st"))
+    else:
+        w, h = (500, 300) if wide else (330, 300)
+        if wide:
+            h += 34 * max(0, len(p["lines"]) - 3)
+        body = [rarity_label(34, 60, r, c), t(34, 114, p["name"], "nm")]
+        body += [t(34, 151 + 34 * i, line, "ds") for i, line in enumerate(p["lines"])]
+        tight = len(p["stack"]) > (30 if wide else 20)  # keep long stack lines clear of the border
+        body.append(t(34, h - 38, p["stack"], "st", extra=' style="font-size:21px"' if tight else ""))
     return panel_svg(w, h, theme, "".join(body), f'{p["name"]}: {r.title()} {p["type"].lower()}', tier=r)
 
 
@@ -622,7 +621,11 @@ def readme_block():
     out = []
     for slug, title, names, columns, width in QUEST_SECTIONS:
         out += ['<p align="center">', "  " + picture(f"header-{slug}", title, "100%"), "</p>", ""]
-        out += rows([PROJECTS_BY_NAME[name] for name in names], columns, width)
+        items = [PROJECTS_BY_NAME[name] for name in names]
+        if names in (SIDE_QUESTS, OPTIONAL_QUESTS):
+            rank = {tier: i for i, (_, tier) in enumerate(RARITIES)}
+            items.sort(key=lambda p: (rank[rarity(p)], p["name"].casefold()))
+        out += rows(items, columns, width)
     out += ['<p align="center">', "  " + picture("header-quest-board", "Quest board", "100%"), "</p>", "", '<p align="center">']
     out += [f'  <a href="{q[3]}">{picture(f"quest-{i + 1}", "Quest: " + " ".join(q[0]), "32%")}</a>' for i, q in enumerate(QUESTS)]
     out += ["</p>", "", '<p align="center">', "  " + picture("header-equipment", "Equipment", "100%"), "</p>", "",

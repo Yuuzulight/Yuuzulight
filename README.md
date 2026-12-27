@@ -21,17 +21,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Aether"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-aether-night.svg" /><img src="assets/side-quest-aether-day.svg" width="48.5%" alt="Aether — 35B MoE · Qwen3.6 Q4_K_M 22+ tok/s in one 32-step decode Opt-in streaming · 6 GiB cap Peak system RAM change −2.40 GiB median (3 pairs) · RTX 5080 · CUDA Graphs" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Elysia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-elysia-night.svg" /><img src="assets/side-quest-elysia-day.svg" width="48.5%" alt="Elysia — Crash-safe local storage for durable memories Peers sync offline changes with AEAD protection. Raft handles consensus. · Pure Rust · FFI · v1.0.0" /></picture></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/Yuuzulight/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-folio-night.svg" /><img src="assets/side-quest-folio-day.svg" width="48.5%" alt="Folio — Sandboxed browser with CDP Chromium / Folio in 24 trials 3.27× disk · 4.22× peak RSS · .NET 10 · Playwright / Puppeteer" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Arcana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-arcana-night.svg" /><img src="assets/side-quest-arcana-day.svg" width="48.5%" alt="Arcana — An agent browser runtime that gives Mana a page API over Folio’s sandbox. · C# · Folio" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Aether"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-aether-night.svg" /><img src="assets/side-quest-aether-day.svg" width="48.5%" alt="Aether — Local inference engine Qwen3.6 35B MoE · Q4_K_M Opt-in streaming · RTX 5080 · CUDA Graphs" /></picture></a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/Yuuzulight/Arcana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-arcana-night.svg" /><img src="assets/side-quest-arcana-day.svg" width="48.5%" alt="Arcana — An agent browser runtime that gives Mana a page API over Folio’s sandbox. · C# · Folio" /></picture></a>
   <a href="https://github.com/Yuuzulight/Sylphira"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-sylphira-night.svg" /><img src="assets/side-quest-sylphira-day.svg" width="48.5%" alt="Sylphira — A desktop avatar engine for Mana and other apps with a sprite fallback. · Rust · Live2D · VRM" /></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Yuuzulight/Elysia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/side-quest-elysia-night.svg" /><img src="assets/side-quest-elysia-day.svg" width="48.5%" alt="Elysia — Crash-safe local storage AEAD protects peer sync Raft handles consensus · Pure Rust · FFI · v1.0.0" /></picture></a>
 </p>
 
 <p align="center">
@@ -39,13 +39,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Argos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-argos-night.svg" /><img src="assets/optional-quest-argos-day.svg" width="48.5%" alt="Argos — Glass bar with Chroma tint v1.2 features Switcher and notification pill v1.1.0 Windows AMD64 Bar executable ≈540 KB · Win32 · Direct2D" /></picture></a>
-  <a href="https://github.com/Yuuzulight/Mnimi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-mnimi-night.svg" /><img src="assets/optional-quest-mnimi-day.svg" width="48.5%" alt="Mnimi — A lossless audio codec that restores WAV files byte for byte. Neural fusion gains remain research estimates. · Rust · Browser WASM studio" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Argos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-argos-night.svg" /><img src="assets/optional-quest-argos-day.svg" width="48.5%" alt="Argos — Glass bar with Chroma tint v1.2 includes a switcher and a notification pill. · Win32 · Direct2D" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Euphonia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-euphonia-night.svg" /><img src="assets/optional-quest-euphonia-day.svg" width="48.5%" alt="Euphonia — Track pitch and resonance locally during voice feminisation practice. · Windows · Web" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yuuzulight/Euphonia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-euphonia-night.svg" /><img src="assets/optional-quest-euphonia-day.svg" width="48.5%" alt="Euphonia — Track pitch and resonance locally during voice feminisation practice. · Windows · Web" /></picture></a>
   <a href="https://github.com/Yuuzulight/Veracia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-veracia-night.svg" /><img src="assets/optional-quest-veracia-day.svg" width="48.5%" alt="Veracia — Evaluate RAG, text classification and multilingual model routing. · Python" /></picture></a>
+  <a href="https://github.com/Yuuzulight/Mnimi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/optional-quest-mnimi-night.svg" /><img src="assets/optional-quest-mnimi-day.svg" width="48.5%" alt="Mnimi — A lossless audio codec that restores WAV files byte for byte. · Rust · Browser WASM studio" /></picture></a>
 </p>
 
 <p align="center">
